@@ -21,7 +21,7 @@ type MilitaryType =
   | "airfield" 
   | "training_area" 
   | "danger_area" 
-  | "bunker";
+  | "bunkers";
 // TODO: Dodaj więcej typów wojskowych i sprawdź, czy pojawią się na mapie: 
 // airfield, training_area, range, primary, office, danger_area, shelter,bunker 
  
@@ -36,7 +36,7 @@ const MILITARY_TYPES: MilitaryType[] = [
   "airfield",
   "training_area",
   "danger_area",
-  "bunker" 
+  "bunkers" 
   // TODO: Dodaj brakujące typy 
 ]; 
  
@@ -47,7 +47,7 @@ const MILITARY_LABELS: Record<MilitaryType, string> = {
   airfield: "Lotnisko wojskowe",
   training_area: "Poligon",
   danger_area: "Strefa niebezpieczna",
-  bunker: "Bunkier"
+  bunkers: "Bunkier"
   // TODO: Dodaj tłumaczenia dla nowych typów 
 }; 
  
