@@ -29,6 +29,19 @@ type MilitaryType =
 // Typ danych GeoJSON 
 type GeoJSONData = GeoJSON.FeatureCollection; 
  
+
+interface MilitaryProps {
+  selectedType: MilitaryType | null;
+  showAll: boolean;
+  styleConfig: {
+    color: string;
+    weight: number;
+    opacity: number;
+  };
+  data?: any; // Jeśli dane trzymasz w MilitaryLayer
+}
+
+
 // ---- LISTA TYPÓW ---- 
 const MILITARY_TYPES: MilitaryType[] = [ 
   "barracks", 
@@ -50,6 +63,33 @@ const MILITARY_LABELS: Record<MilitaryType, string> = {
   bunkers: "Bunkier"
   // TODO: Dodaj tłumaczenia dla nowych typów 
 }; 
+
+export default function MilitaryOSMLayer({ selectedType, showAll, styleConfig }: MilitaryProps) { 
+  const [militaryType, setMilitaryType] = useState<MilitaryType>("barracks"); 
+  const [data, setData] = useState<GeoJSONData | null>(null); 
+  const [loading, setLoading] = useState<boolean>(false); 
+  const [error, setError] = useState<string | null>(null);
+  const layerRef = useRef<L.GeoJSON>(null); 
+  const map = useMap(); 
+
+  const fetchData = async (type: MilitaryType | "all") => { 
+    setLoading(true);
+    setError(null);
+    setData(null);
+    const filterQuery = type === "all" 
+      ? '["military"~"barracks|naval_base|airfield|training_area|danger_area|bunkers"]'
+      : `["military"="${type}"]`;
+
+    const query = ` 
+      [out:json][timeout:60]; 
+      area["ISO3166-1"="PL"]->.a; 
+      ( 
+        way${filterQuery}(area.a); 
+        relation${filterQuery}(area.a); 
+        node${filterQuery}(area.a);
+      ); 
+      out geom; 
+    `;
  
 // ---- KOMPONENT MilitaryOSMLayer ---- 
 export default function MilitaryOSMLayer() { 
@@ -218,3 +258,4 @@ useState<MilitaryType>("barracks");
     </> 
   ); 
 }
+

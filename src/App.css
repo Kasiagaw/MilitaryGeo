@@ -40,3 +40,28 @@
 .read-the-docs {
   color: #888;
 }
+
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.map-container {
+  height: 100%;
+  width: 100%;
+}
+
+.top-nav {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.active-btn {
+  background-color: #4CAF50;
+  color: white;
+}

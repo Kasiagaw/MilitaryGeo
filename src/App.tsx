@@ -15,8 +15,16 @@ import { useEffect } from "react";
 // Dzięki temu mapa będzie wyglądała poprawnie (style, ikony, itd.). 
 import "leaflet/dist/leaflet.css"; 
  
+
+import "./App.css";
+
+
 import MilitaryOSMLayer from "./MilitaryLayer"; 
  
+
+import Legend from "./Legend";       
+import StylePanel from "./StylePanel";
+
 // Tworzymy komponent SetView. 
 // Komponenty w React to funkcje, które zwracają fragment UI (lub wykonują logikę). 
 // Tutaj SetView nie zwraca żadnego widocznego elementu, ale zmienia widok mapy. 
@@ -84,3 +92,4 @@ center i zoom */}
     </MapContainer> 
   );
 }
+
