@@ -1,0 +1,16 @@
+.legend-container {
+  position: absolute;
+  bottom: 20px; /* lekki odstęp od krawędzi */
+  left: 20px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  z-index: 1000; /* aby była nad mapą */
+  min-width: 150px;
+}
+
+.legend-container h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
