@@ -65,3 +65,21 @@
   background-color: #4CAF50;
   color: white;
 }
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.top-button-container {
+  position: absolute;
+  top: 20px;
+  right: 60px; /* Obok przycisków zoomu */
+  z-index: 1000;
+}
+
+.top-button-container button.active {
+  background-color: #4CAF50;
+  color: white;
+}
