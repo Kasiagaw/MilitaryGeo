@@ -22,8 +22,6 @@ import "./App.css";
 import MilitaryOSMLayer from "./MilitaryLayer"; 
  
 
-import Legend from "./Legend";       
-import StylePanel from "./StylePanel";
 
 // Tworzymy komponent SetView. 
 // Komponenty w React to funkcje, które zwracają fragment UI (lub wykonują logikę). 
