@@ -75,7 +75,7 @@
 .top-button-container {
   position: absolute;
   top: 20px;
-  right: 60px; /* Obok przycisków zoomu */
+  right: 60px; 
   z-index: 1000;
 }
 
@@ -87,8 +87,8 @@
 .top-button-container {
   position: absolute;
   top: 25px;
-  right: 60px; /* Przesunięcie od prawej krawędzi (obok kontrolek zoomu) */
-  z-index: 10000; /* Wyższy z-index, żeby był nad mapą */
+  right: 60px; /* Przesunięcie od prawej krawędzi  */
+  z-index: 10000; 
 }
 
 .all-layers-btn {
