@@ -1,27 +1,16 @@
-// Importujemy potrzebne elementy z biblioteki react-leaflet. 
-// MapContainer – główny kontener mapy 
-// TileLayer – warstwa kafelków 
-// useMap – hook pozwalający uzyskać dostęp do instancji mapy 
 import { MapContainer, TileLayer, useMap } from "react-leaflet"; 
- 
-// Hook w React to specjalna funkcja, która pozwala „podłączyć się” do mechanizmów Reacta (np. stan, cykl życia komponentu) 
-// bez używania klas. Dzięki nim możemy pisać wszystko w prostych komponentach funkcyjnych. 
- 
-// Importujemy hook useEffect z Reacta. 
-// useEffect pozwala uruchamiać kod w odpowiedzi na zmiany danych lub przy montowaniu komponentu. 
-import { useEffect } from "react"; 
- 
-// Importujemy plik CSS z biblioteki leaflet. 
-// Dzięki temu mapa będzie wyglądała poprawnie (style, ikony, itd.). 
+import { useEffect, useState } from "react"; 
 import "leaflet/dist/leaflet.css"; 
- 
+import "./App.css"; 
+
 import MilitaryOSMLayer from "./MilitaryLayer"; 
- 
+import Legend from "./Legend"; 
+import StylePanel from "./StylePanel";
+
 // Tworzymy komponent SetView. 
 // Komponenty w React to funkcje, które zwracają fragment UI (lub wykonują logikę). 
 // Tutaj SetView nie zwraca żadnego widocznego elementu, ale zmienia widok mapy. 
-function SetView({ center, zoom }: { center: [number, number]; zoom: 
-number }) { 
+function SetView({ center, zoom }: { center: [number, number]; zoom: number }) { 
   // useMap daje nam dostęp do obiektu mapy (instancji Leaflet). 
   const map = useMap(); 
  
@@ -38,7 +27,6 @@ number }) {
   return null; 
 } 
  
- 
 // Tworzymy główny komponent aplikacji – App. 
 // W React każdy komponent może być "domyślnym eksportem" pliku. 
 // Dzięki temu możemy go używać w innych miejscach projektu. 
@@ -51,36 +39,63 @@ export default function App() {
   // Definiujemy poziom powiększenia mapy. 
   // Im większa liczba, tym większe przybliżenie. 
   const zoom = 7; 
- 
+
+  // --- STANY DLA ZADANIA DOMOWEGO ---
+  const [styleConfig, setStyleConfig] = useState({ 
+    color: "#ff0000", 
+    weight: 3, 
+    opacity: 0.5 
+  });
+
+  const [showAll, setShowAll] = useState(false);
+  const [selectedType, setSelectedType] = useState<string | null>("barracks");
+  const [objectCount, setObjectCount] = useState(0); // Liczba obiektów dla Legendy
+
   // Każdy komponent React musi zwracać JSX (czyli coś w rodzaju HTML w JS). 
   // JSX opisuje strukturę UI. 
   return ( 
-    // MapContainer to główny element mapy. 
-    // style={{ height: "100vh", width: "100vw" }} – ustawiamy mapę na pełny ekran (100% wysokości i szerokości okna). 
-    <MapContainer 
-      center={center}
-      zoom={zoom}
-      style={{ height: "100vh", width: "100vw" }} 
-    > 
-      {/* Dodajemy nasz komponent SetView, który ustawi widok mapy na 
-center i zoom */} 
-      <SetView center={center} zoom={zoom} /> 
+    <div className="app-wrapper">
+      {/* MapContainer to główny element mapy. */}
+      {/* style={{ height: "100vh", width: "100vw" }} – ustawiamy mapę na pełny ekran. */}
+      <MapContainer 
+        center={center}
+        zoom={zoom}
+        style={{ height: "100vh", width: "100vw" }} 
+      > 
+        {/* Dodajemy nasz komponent SetView, który ustawi widok mapy na center i zoom */}
+        <SetView center={center} zoom={zoom} /> 
  
-      {/* TileLayer to warstwa kafelków mapy. 
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
-          – to adres serwera OpenStreetMap, który dostarcza obrazki mapy. 
-          {s} – subdomena, 
-          {z} – poziom zoomu, 
-          {x} i {y} – współrzędne kafelka. 
-      */} 
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
-     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        {/* TileLayer to warstwa kafelków mapy. */}
+        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        /> 
+        
+        <MilitaryOSMLayer 
+          selectedType={selectedType}
+          showAll={showAll} 
+          styleConfig={styleConfig}
+          onDataLoaded={(count: number) => setObjectCount(count)}
+          onTypeChange={(type: string) => setSelectedType(type)}
+        /> 
+      </MapContainer> 
 
-/> 
+      {/* Zadanie 1: Legenda */}
+      <Legend selectedType={showAll ? "Wszystkie" : selectedType} count={objectCount} />
 
-<TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 
-/> 
-<MilitaryOSMLayer /> 
-    </MapContainer> 
+      {/* Zadanie 2: Panel stylu */}
+      <StylePanel styleConfig={styleConfig} setStyleConfig={setStyleConfig as any} />
+
+      {/* Zadanie 3: Przycisk sterujący widokiem zbiorczym */}
+      <div className="top-button-container">
+      <button 
+      className={showAll ? "all-layers-btn active" : "all-layers-btn"}
+      onClick={() => {
+      setShowAll(!showAll);
+      if (!showAll) setSelectedType(null); }}
+        >
+          {showAll ? "Widok: Pojedynczy typ" : "Pokaż wszystkie warstwy"}
+        </button>
+      </div>
+    </div>
   );
 }

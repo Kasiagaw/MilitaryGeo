@@ -1,0 +1,70 @@
+/* Kontener loader'a na całą mapę */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Panel z przyciskami typów wojskowych */
+.military-controls-panel {
+  position: absolute;
+  top: 20px;
+  left: 50px;
+  z-index: 9999;
+  background: rgb(177, 135, 232, 0.9); 
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  width: auto;
+ max-width: 60%; 
+  display: flex;
+  flex-wrap: wrap; /* Przyciski przeskoczą do nowej linii, jeśli będzie ich za dużo */
+  gap: 5px;
+}
+
+/* Nagłówek wewnątrz panelu */
+.controls-header {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #000; 
+}
+
+/* Domyślny styl przycisku */
+.military-nav-button {
+  margin: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background-color: #eee;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Stan przycisku po najechaniu myszką */
+.military-nav-button:hover {
+  background-color: #ddd;
+}
+
+/* Styl dla aktywnego (klikniętego) przycisku */
+.military-nav-button.active {
+  background-color: #c62828; 
+  color: #fff; 
+}
+
+/* Styl dla komunikatów o błędach */
+.error-message {
+  color: yellow;
+  font-size: 12px;
+  margin-top: 5px;
+}
