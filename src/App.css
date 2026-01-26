@@ -83,3 +83,25 @@
   background-color: #4CAF50;
   color: white;
 }
+
+.top-button-container {
+  position: absolute;
+  top: 25px;
+  right: 60px; /* Przesunięcie od prawej krawędzi (obok kontrolek zoomu) */
+  z-index: 10000; /* Wyższy z-index, żeby był nad mapą */
+}
+
+.all-layers-btn {
+  padding: 8px 15px;
+  background-color: #4CAF50;
+  color: white;
+  border: 2px solid #2e7d32;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.all-layers-btn:hover {
+  background-color: #45a049;
+}

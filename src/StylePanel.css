@@ -3,8 +3,15 @@
   bottom: 20px;
   right: 20px;
   background: white;
+  color: #333333;
   padding: 15px;
   border-radius: 8px;
   z-index: 1000;
   box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.style-panel-container label {
+  color: #555555; /* Opisy suwaków na ciemnoszaro */
+  display: block;
+  margin-top: 10px;
 }
